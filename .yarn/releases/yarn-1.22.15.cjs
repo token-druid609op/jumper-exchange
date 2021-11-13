@@ -8890,14 +8890,14 @@ and limitations under the License.
     /***/ function (module, exports, __webpack_require__) {
       /* WEBPACK VAR INJECTION */ ;(function (module) {
         var __WEBPACK_AMD_DEFINE_RESULT__
-        /**
-         * @license
-         * Lodash <https://lodash.com/>
-         * Copyright JS Foundation and other contributors <https://js.foundation/>
-         * Released under MIT license <https://lodash.com/license>
-         * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>
-         * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
-         */
+          /**
+           * @license
+           * Lodash <https://lodash.com/>
+           * Copyright JS Foundation and other contributors <https://js.foundation/>
+           * Released under MIT license <https://lodash.com/license>
+           * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>
+           * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
+           */
         ;(function () {
           /** Used as a safe reference for `undefined` in pre-ES5 environments. */
           var undefined
@@ -32409,7 +32409,6 @@ and limitations under the License.
         nacl.setPRNG = function (fn) {
           randombytes = fn
         }
-
         ;(function () {
           // Initialize PRNG if environment provides CSPRNG.
           // If not, methods calling randombytes will throw.
@@ -73483,9 +73482,9 @@ declare var __webpack_require__: mixed;
 
       function isHexCode(c) {
         return (
-          (0x30 /* 0 */ <= c && c <= 0x39 /* 9 */) ||
-          (0x41 /* A */ <= c && c <= 0x46 /* F */) ||
-          (0x61 /* a */ <= c && c <= 0x66 /* f */)
+          (0x30 /* 0 */ <= c && c <= 0x39) /* 9 */ ||
+          (0x41 /* A */ <= c && c <= 0x46) /* F */ ||
+          (0x61 /* a */ <= c && c <= 0x66) /* f */
         )
       }
 
@@ -94878,7 +94877,6 @@ wercker.yml
         }
         return out
       }
-
       ;(function () {
         try {
           Object.defineProperty(WritableState.prototype, 'buffer', {
@@ -114553,7 +114551,8 @@ threshold',
     /* 506 */
     /***/ function (module, exports, __webpack_require__) {
       'use strict'
-      /* WEBPACK VAR INJECTION */ ;(function (module) {
+      /* WEBPACK VAR INJECTION */
+      ;(function (module) {
         const colorConvert = __webpack_require__(608)
 
         const wrapAnsi16 = (fn, offset) =>
@@ -122091,7 +122090,8 @@ threshold',
     /* 549 */
     /***/ function (module, exports, __webpack_require__) {
       'use strict'
-      /* WEBPACK VAR INJECTION */ ;(function (module) {
+      /* WEBPACK VAR INJECTION */
+      ;(function (module) {
         Object.defineProperty(exports, '__esModule', {
           value: true,
         })
@@ -123016,7 +123016,6 @@ threshold',
                 // We don't want SIGINT to kill our process; we want it to kill the
                 // innermost process, whose end will cause our own to exit.
               })
-
               ;(0, (_signalHandler || _load_signalHandler()).default)()
 
               try {
@@ -127483,7 +127482,6 @@ threshold',
           const complete = this.chars[0].repeat(completeLength)
           const incomplete = this.chars[1].repeat(width - completeLength)
           bar = `[${complete}${incomplete}]${bar}`
-
           ;(0, (_util || _load_util()).toStartOfLine)(this.stdout)
           this.stdout.write(bar)
         }
@@ -149403,13 +149401,12 @@ util.inherits(module.exports.ISO_8859_7, sbcs);
       var __WEBPACK_AMD_DEFINE_FACTORY__,
         __WEBPACK_AMD_DEFINE_ARRAY__,
         __WEBPACK_AMD_DEFINE_RESULT__
-      /*!
-       * is-windows <https://github.com/jonschlinkert/is-windows>
-       *
-       * Copyright © 2015-2018, Jon Schlinkert.
-       * Released under the MIT License.
-       */
-
+        /*!
+         * is-windows <https://github.com/jonschlinkert/is-windows>
+         *
+         * Copyright © 2015-2018, Jon Schlinkert.
+         * Released under the MIT License.
+         */
       ;(function (factory) {
         if (exports && typeof exports === 'object' && typeof module !== 'undefined') {
           module.exports = factory()
@@ -149444,7 +149441,8 @@ util.inherits(module.exports.ISO_8859_7, sbcs);
     },
     /* 744 */
     /***/ function (module, exports, __webpack_require__) {
-      var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__ /**
+      var __WEBPACK_AMD_DEFINE_ARRAY__,
+        __WEBPACK_AMD_DEFINE_RESULT__ /**
  * JSONSchema Validator - Validates JavaScript objects using JSON Schemas
  *	(http://www.json.com/json-schema-proposal/)
  *
@@ -177485,7 +177483,6 @@ limitations under the License.
 
         if (opts.template && !opts.template.match(TEMPLATE_PATTERN))
           return cb(new Error('Invalid template provided'))
-
         ;(function _getUniqueName() {
           const name = _generateTmpName(opts)
 
