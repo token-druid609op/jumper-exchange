@@ -963,7 +963,7 @@ const Swap = () => {
         {/* Swap Form */}
         <Row className="ukraine-title-row">
           <Col xs={24} sm={24} md={24} lg={24} xl={12} className="ukraine-content-column title-row">
-            <Title level={1}>Cross-chain Klima Staking</Title>
+            <Title level={1}>Cross-Chain Klima Staking</Title>
           </Col>
           <Col
             className="swap-form-etherspot"
