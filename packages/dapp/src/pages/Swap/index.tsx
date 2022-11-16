@@ -15,10 +15,7 @@ import { useWallet } from '../../providers/WalletProvider';
 
 export default function Swap() {
   const { disconnect, account } = useWallet();
-  const { translate } = useLocales();
   const { i18n } = useTranslation();
-  const i18Path = 'Navbar.Swap';
-  const translateText = translate(i18Path);
 
   const widgetConfig: WidgetConfig = useMemo(() => {
     return {
