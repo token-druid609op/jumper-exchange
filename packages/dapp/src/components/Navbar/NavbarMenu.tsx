@@ -1,8 +1,9 @@
+import { Slide } from '@mui/material';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
-import Grow from '@mui/material/Grow';
 import MenuList from '@mui/material/MenuList';
 import Paper from '@mui/material/Paper';
 import Popper from '@mui/material/Popper';
+import { useTheme } from '@mui/material/styles';
 import { Dispatch, KeyboardEvent, SetStateAction } from 'react';
 import {
   NavbarMenuItemAbout,
@@ -14,6 +15,7 @@ import {
   NavbarSubMenuLanguages,
   NavbarSubMenuThemes,
 } from './index';
+import { NavbarExternalBackground } from './Navbar.styled';
 interface NavbarMenuProps {
   openSubMenu: string;
   anchorRef: any; // TODO: Replace this any with the correct type
@@ -31,7 +33,7 @@ const NavbarMenu = ({
   openSubMenu,
   setOpenSubMenu,
 }: NavbarMenuProps) => {
-  // Dropdown-Menu - Source: https://mui.com/material-ui/react-menu/
+  const theme = useTheme();
   function handleListKeyDown(event: KeyboardEvent) {
     if (event.key === 'Tab') {
       event.preventDefault();
@@ -43,38 +45,48 @@ const NavbarMenu = ({
 
   return (
     !!open && (
-      <Popper
-        open={open}
-        anchorEl={anchorRef.current}
-        role={undefined}
-        placement="bottom-start"
-        sx={{
-          // TODO: Can we get rid of those !important´s?
-          zIndex: 1,
-          left: 'unset !important',
-          top: 'unset !important',
-          right: '1.5rem !important',
-          transform: 'unset !important',
-        }}
-        transition
-        disablePortal
-      >
-        {({ TransitionProps, placement }) => (
-          <Grow
-            {...TransitionProps}
-            style={{
-              transformOrigin:
-                placement === 'bottom-start' ? 'left top' : 'left bottom',
+      <>
+        <NavbarExternalBackground />
+        <Slide direction="up" in={open} mountOnEnter unmountOnExit>
+          <Popper
+            open={open}
+            anchorEl={anchorRef.current}
+            role={undefined}
+            placement="bottom-start"
+            sx={{
+              // TODO: Can we get rid of those !important´s?
+              zIndex: 2,
+              bottom: '0 !important',
+              left: '0 !important',
+              top: 'unset !important',
+              right: '0 !important',
+              margin: '0px',
+              [theme.breakpoints.up('sm')]: {
+                bottom: 'unset !important',
+                left: 'unset !important',
+                top: 'unset !important',
+                right: '1.5rem !important',
+                transform: 'unset !important',
+              },
             }}
+            transition
+            disablePortal
           >
             <Paper
               sx={{
-                width: '288px',
                 borderRadius: '12px',
                 mt: '10px',
                 padding: openSubMenu == 'none' ? '16px 0' : 0,
                 '& ul': {
                   padding: 0,
+                },
+                width: '100%',
+                transformOrigin: 'bottom',
+                transition:
+                  'opacity 307ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 204ms cubic-bezier(0.4, 0, 0.2, 1) 0ms',
+
+                [theme.breakpoints.up('sm')]: {
+                  width: '288px',
                 },
               }}
             >
@@ -101,8 +113,13 @@ const NavbarMenu = ({
                     openSubMenu={openSubMenu}
                     setOpenSubMenu={setOpenSubMenu}
                   />
-                  <NavbarMenuItemAbout open={open} openSubMenu={openSubMenu} />
+                  <NavbarMenuItemAbout
+                    open={open}
+                    setOpen={setOpen}
+                    openSubMenu={openSubMenu}
+                  />
                   <NavbarMenuItemSupport
+                    setOpen={setOpen}
                     open={open}
                     openSubMenu={openSubMenu}
                   />
@@ -124,9 +141,9 @@ const NavbarMenu = ({
                 </MenuList>
               </ClickAwayListener>
             </Paper>
-          </Grow>
-        )}
-      </Popper>
+          </Popper>
+        </Slide>
+      </>
     )
   );
 };
