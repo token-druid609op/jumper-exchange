@@ -84,8 +84,8 @@ const NavbarMenuDesktop = ({
                 sx={{
                   borderRadius: '12px',
                   background: isDarkMode ? '#121212' : '#fff',
-                  mt: '10px',
-                  padding: openSubMenu === 'none' ? '24px' : 0,
+                  p: openSubMenu === 'none' ? '12px 0 24px' : '12px 0 0',
+                  mt: theme.spacing(3),
                   '& ul': {
                     padding: 0,
                   },

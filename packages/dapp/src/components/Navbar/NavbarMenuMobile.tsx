@@ -78,8 +78,7 @@ const NavbarMenuMobile = ({
               sx={{
                 background: isDarkMode ? '#121212' : '#fff',
                 borderRadius: '12px 12px 0 0',
-                padding: openSubMenu === 'none' ? '24px' : 0,
-                mt: '10px',
+                p: openSubMenu === 'none' ? '12px 0 24px' : '12px 0 0',
                 '& ul': {
                   padding: 0,
                 },

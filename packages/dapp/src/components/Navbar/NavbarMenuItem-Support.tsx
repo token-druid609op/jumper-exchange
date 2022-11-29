@@ -20,13 +20,20 @@ const NavbarMenuItemSupport = ({
 
   return !!open && openSubMenu === 'none' ? (
     <MenuItem
-      sx={{ p: 0, mt: 2 }}
+      sx={{
+        p: '0 24px',
+        mt: 2,
+      }}
       onClick={() => {
         openInNewTab('https://discord.gg/lifi');
         setOpen(false);
       }}
     >
-      <MenuButton sx={{ textTransform: 'none' }}>
+      <MenuButton
+        sx={{
+          textTransform: 'none',
+        }}
+      >
         <>
           <Typography
             fontSize={'14px'}
