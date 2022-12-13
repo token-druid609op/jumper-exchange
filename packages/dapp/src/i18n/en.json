@@ -6,6 +6,7 @@
       "Refuel": "Gas"
     },
     "ConnectWallet": "Connect Wallet",
+    "ChooseWallet": "Choose Wallet",
     "NavbarMenu": {
       "Theme": "Theme",
       "Language": "Language",
@@ -19,8 +20,12 @@
       "SwitchChain": "Switch Chain"
     },
     "Languages": {
-      "English": "English",
-      "German": "German"
+      "en": "English",
+      "ch": "Chinese",
+      "fr": "French",
+      "de": "German",
+      "it": "Italian",
+      "jp": "Japanese"
     },
     "Themes": {
       "Light": "Light",
