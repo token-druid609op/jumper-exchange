@@ -1,1 +1,1 @@
-export * from './wallet-management-buttons';
+export * from './WalletManagementButtons';
