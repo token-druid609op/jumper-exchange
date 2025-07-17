@@ -27,7 +27,7 @@ export const MissionCard: FC<MissionCardProps> = ({ mission }) => {
     if (!status) {
       return null;
     }
-    return <Badge label={status} variant={BadgeVariant.Alpha} />;
+    return <Badge label={status} variant={BadgeVariant.Secondary} />;
   }, [status]);
 
   const { trackEvent } = useUserTracking();
@@ -39,9 +39,7 @@ export const MissionCard: FC<MissionCardProps> = ({ mission }) => {
       label: 'click-quest-card',
       data: {
         [TrackingEventParameter.QuestCardTitle]: missionDisplayData.title || '',
-        [TrackingEventParameter.QuestCardLabel]: '',
         [TrackingEventParameter.QuestCardId]: missionDisplayData.id || '',
-        // [TrackingEventParameter.QuestCardPlatform]: platformName || '',
       },
     });
   };
@@ -51,6 +49,7 @@ export const MissionCard: FC<MissionCardProps> = ({ mission }) => {
       href={missionDisplayData.href}
       sx={{
         textDecoration: 'none',
+        width: '100%',
       }}
     >
       <EntityCard
